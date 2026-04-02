@@ -1,0 +1,92 @@
+# =================================================================
+# REQUIREMENTS — AramisAuto Analytics Dashboard
+# Projet Data Mining · M1 MAS · Université Rennes 2 · 2025-2026
+# Auteurs : FALL Bouh				
+	    SANOU Bakaye Boubacar Hafiz			22510627
+	    SECK Ndeye Fama	    
+# =================================================================
+
+
+# =================================================================
+# 1. PACKAGES R REQUIS
+# =================================================================
+# Copier-coller dans la console R pour installer :
+#
+# install.packages(c(
+#   "shiny", "shinydashboard", "dplyr", "tidyr",
+#   "lubridate", "stringr", "scales", "plotly",
+#   "ggplot2", "DT", "cluster", "htmltools"
+# ))
+
+shiny
+shinydashboard
+dplyr
+tidyr
+lubridate
+stringr
+scales
+plotly
+ggplot2
+DT
+cluster
+htmltools
+
+
+# ================================================================
+# 2. DONNÉES REQUISES
+# ================================================================
+# Placer les 6 fichiers CSV dans le dossier data/ :
+#
+# data/
+# ├── table_client.csv             (5 661 lignes)
+# ├── table_commande_reprise.csv   (5 561 lignes)
+# ├── table_vehicule.csv           (4 217 lignes)
+# ├── table_financement.csv        (1 638 lignes)
+# ├── table_navigation_web.csv     (361 252 lignes)
+# └── table_nearest_agency.csv     (6 014 lignes)
+#
+# ATTENTION : les données ne sont pas incluses dans le dépôt
+# pour des raisons de confidentialité. Les demander aux auteurs.
+
+
+# ================================================================
+# 3. COMMENT LANCER L'APPLICATION
+# ================================================================
+#
+# MÉTHODE 1 — RStudio (recommandée) :
+#   1. Ouvrir le fichier app.R dans RStudio
+#   2. Cliquer sur "Run App" en haut à droite de l'éditeur
+#   3. L'application s'ouvre automatiquement dans le navigateur
+#
+# MÉTHODE 2 — Console R :
+#   setwd("chemin/vers/aramisauto-datamining-shiny")
+#   source("app.R")
+#
+# MÉTHODE 3 — Terminal :
+#   Rscript -e "shiny::runApp('.')"
+#
+# L'application sera accessible à : http://127.0.0.1:PORT
+#
+# NOTE : le premier lancement peut prendre 15-30 secondes
+# car 361 252 lignes de navigation web sont chargées et
+# traitées au démarrage.
+
+
+# ================================================================
+# 4. STRUCTURE DU PROJET
+# ================================================================
+#
+# aramisauto-datamining-shiny/
+# ├── app.R                 ← point d'entrée unique
+# ├── global.R              ← chargement données + fonctions
+# ├── ui.R                  ← interface utilisateur (4 onglets)
+# ├── server.R              ← logique serveur
+# ├── modules/
+# │   ├── accueil.R         ← onglet 1 : présentation données
+# │   ├── hypothese1.R      ← onglet 2 : H1 Profil & Véhicule
+# │   ├── hypothese2.R      ← onglet 3 : H2 Navigation & Achat
+# │   └── hypothese3.R      ← onglet 4 : H3 Géographie & K-Means
+# ├── data/                 ← dossier données (non versionné)
+# ├── www/
+# │   └── style.css         ← design custom
+# └── requirements.txt      ← ce fichier
